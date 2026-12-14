@@ -5,7 +5,9 @@
     src: "templates/envrc.j2"
     dest: "{{ gitroot }}/.envrc"
   become: "{{ false if nosudo else true }}"
-  become_user: "{{ run_as_user }}"
+  # direnv and staff shells source this file, so PHP must not be able to
+  # write it: it belongs to the deploy user.
+  become_user: "{{ deploy_user }}"
   notify: direnv allow
 
 - name: Set the .shellrc dir
